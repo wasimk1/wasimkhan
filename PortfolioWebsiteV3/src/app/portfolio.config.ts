@@ -5,6 +5,7 @@ export const portfolio = {
   github: "https://github.com/wasimk1",
   instagram: "https://www.instagram.com/wasim.k.1/",
   cvUrl: "",
+  careerStart: "2022-10-10", // YYYY-MM-DD, drives the experience counter
 };
 export interface Project {
   name: string;
@@ -17,6 +18,17 @@ export interface Project {
   demo: string;
 }
 export const projects: Project[] = [
+  {
+    name: "QuickShareByMe",
+    category: "A SIMPLER WAY TO SHARE",
+    description:
+      "A sharing application connecting a clean Angular interface with a dependable .NET Web API.",
+    tags: ["Angular", "ASP.NET Core", "Web API"],
+    theme: "share",
+    icon: "send",
+    github: "",
+    demo: "",
+  },
   {
     name: "TimeCraft",
     category: "MAKE EVERY MOMENT COUNT",
@@ -36,39 +48,6 @@ export const projects: Project[] = [
     tags: ["Angular", "JavaScript", "Canvas"],
     theme: "image",
     icon: "image",
-    github: "",
-    demo: "",
-  },
-  {
-    name: "SBS Mumbai Holiday List",
-    category: "PLAN A LITTLE BREATHER",
-    description:
-      "A simple, responsive home for the Mumbai holiday calendar. Your next day off, at a glance.",
-    tags: ["Angular", "TypeScript", "Bootstrap"],
-    theme: "holiday",
-    icon: "calendar3",
-    github: "",
-    demo: "",
-  },
-  {
-    name: "WorkTimeLine",
-    category: "YOUR CAREER, CONNECTED",
-    description:
-      "An organized view of professional experience, built to keep every career milestone in one place.",
-    tags: ["ASP.NET Core MVC", "C#", "SQL Server"],
-    theme: "work",
-    icon: "briefcase",
-    github: "",
-    demo: "",
-  },
-  {
-    name: "QuickShareByMe",
-    category: "A SIMPLER WAY TO SHARE",
-    description:
-      "A sharing application connecting a clean Angular interface with a dependable .NET Web API.",
-    tags: ["Angular", "ASP.NET Core", "Web API"],
-    theme: "share",
-    icon: "send",
     github: "",
     demo: "",
   },

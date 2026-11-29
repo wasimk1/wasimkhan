@@ -13,9 +13,9 @@ import { projects } from "./portfolio.config";
           >
           <h2>Things I've Built<span class="heading-dot">.</span></h2>
         </div>
-        <p>Small ideas. Practical solutions.<br /></p>
+        <p>Small tools, built end to end.</p>
       </div>
-      <div class="projects-grid">
+      <div class="work-list">
         @for (project of projects; track project.name) {
           <app-project-card class="reveal" [project]="project" />
         }

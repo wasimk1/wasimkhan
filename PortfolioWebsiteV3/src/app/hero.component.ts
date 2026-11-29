@@ -1,36 +1,33 @@
 import { Component } from "@angular/core";
-import { IconComponent, SocialsComponent } from "./shared.components";
 import { portfolio } from "./portfolio.config";
 import { TypewriterComponent } from "./typewriter.component";
+import { experienceSince } from "./experience.util";
 
 @Component({
   selector: "app-hero",
-  imports: [IconComponent, SocialsComponent, TypewriterComponent],
+  imports: [TypewriterComponent],
   template: `
-    <section id="home" class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow hero-eyebrow">FULL STACK .NET DEVELOPER</div>
-        <p class="hello">Hello, I'm</p>
-        <h1 id="hero-title">
-          Wasim<br /><span>Khan<span class="gold-period">.</span></span>
-        </h1>
+    <section id="home" class="intro container" aria-labelledby="hero-title">
+      <div class="intro__main">
+        <p class="mono-label">Full Stack .NET Developer · Mumbai</p>
+        <p class="intro__hello">Hello, I'm</p>
+        <h1 id="hero-title">Wasim Khan<span class="heading-dot">.</span></h1>
         <app-typewriter />
-        <p class="hero-description">Backend-focused Software Engineer.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="button button-gold"
-            >Explore my work <app-icon name="arrow-up-right"
-          /></a>
+        <p class="intro__lead">
+          Backend-focused software engineer working with .NET Core, REST APIs,
+          Angular and SQL Server.
+        </p>
+        <div class="intro__actions">
+          <a class="button button-gold" href="#projects">Explore my work</a>
           @if (config.cvUrl) {
-            <a class="button button-outline" [href]="config.cvUrl" download
-              >Download CV <app-icon name="download"
-            /></a>
+            <a class="text-link" [href]="config.cvUrl" download>Download CV</a>
           } @else {
             <button
-              class="button button-outline"
+              class="text-link"
               type="button"
               (click)="cvNotice = !cvNotice"
             >
-              Download CV <app-icon name="download" />
+              Download CV
             </button>
           }
         </div>
@@ -39,59 +36,46 @@ import { TypewriterComponent } from "./typewriter.component";
             My downloadable CV will be available here soon.
           </p>
         }
-        <div class="hero-connect">
-          <app-socials /><span class="social-divider"></span
-          ><span class="based-in"
-            ><app-icon name="geo-alt" /> Mumbai, India</span
-          >
-        </div>
       </div>
-      <div class="hero-art" aria-label="Illustrated developer workspace">
-        <div class="portrait-panel">
-          <div class="portrait-topline"></div>
-          <div class="art-image">
-            <img
-              src="developer.png"
-              alt="A friendly illustrated developer working on a laptop"
-              width="600"
-              height="600"
-              fetchpriority="high"
-            />
-          </div>
+
+      <aside class="spotlight" aria-label="At a glance">
+        <div class="spotlight__row">
+          <span class="mono-label">Works with</span>
+          <ul class="spotlight__stack">
+            <li>C#</li>
+            <li>.NET Core</li>
+            <li>Web APIs</li>
+            <li>Angular</li>
+            <li>SQL Server</li>
+          </ul>
         </div>
-        <div class="experience-stamp">
-          <strong>4<span>+</span></strong
-          ><span>Years of<br />Experience</span>
+        <div class="spotlight__row">
+          <span class="mono-label">Experience</span>
+          <p class="spotlight__since">
+            <strong>{{ exp.short }}</strong> building business applications since {{ exp.sinceMonth }}
+          </p>
         </div>
-        <div class="code-note" aria-label="My development approach">
-          <div class="code-note-top">
-            <span>the-approach.ts</span>
-          </div>
-          <div class="code-note-body">
-            <span class="code-muted">const</span> developer =
-            <span class="code-gold">&#123;</span><br />&nbsp; mindset:
-            <span class="code-sage">'solve, build, improve'</span>
-            <br /><span class="code-gold">&#125;;</span>
-          </div>
+        <div class="spotlight__row">
+          <span class="mono-label">Elsewhere</span>
+          <p class="spotlight__links">
+            <a [href]="'mailto:' + config.email">Email</a>
+            <a
+              [href]="config.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a [href]="config.github" target="_blank" rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </p>
         </div>
-      </div>
-      <div class="hero-bottom">
-        <a href="#skills" class="scroll-link" aria-label="Scroll to Skills"
-          ><span><app-icon name="arrow-down" /></span> Explore my tech stack</a
-        >
-      </div>
+      </aside>
     </section>
-    <div class="expertise-band" aria-label="Core development technologies">
-      <div class="container">
-        <span>BUILT ON A SOLID FOUNDATION</span
-        ><strong
-          >.NET Core<i>✦</i> Angular <i>✦</i> SQL Server <i>✦</i> Azure</strong
-        >
-      </div>
-    </div>
   `,
 })
 export class HeroComponent {
   config = portfolio;
   cvNotice = false;
+  exp = experienceSince(portfolio.careerStart);
 }

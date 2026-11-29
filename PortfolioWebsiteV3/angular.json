@@ -29,7 +29,8 @@
               "src/redesign.css",
               "src/header.css",
               "src/experience.css",
-              "src/compact.css"
+              "src/compact.css",
+              "src/theme.css"
             ]
           },
           "configurations": {

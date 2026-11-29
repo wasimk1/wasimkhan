@@ -1,111 +1,83 @@
 import { Component } from "@angular/core";
+import { IconComponent } from "./shared.components";
+import { portfolio } from "./portfolio.config";
+import { experienceSince } from "./experience.util";
+
 @Component({
   selector: "app-about",
-  styleUrl: "./about.component.css",
-  template: ` <section
-    id="about"
-    class="section about-section developer-about"
-    aria-labelledby="about-title"
-  >
-    <div class="container">
-      <div class="about-stage">
-        <div class="about-manifesto">
-          <span class="eyebrow">04 / ABOUT ME</span>
-          <h2 id="about-title" class="reveal">
-            Code. <span>Build.</span><br />Break. <span>Fix.</span><br />Repeat.
-          </h2>
-          <div class="about-story">
-            <p>
-              I’m Wasim, a developer who genuinely enjoys turning ideas into
-              things that actually work.
-            </p>
-            <p>
-              I spend most of my time somewhere between .NET APIs, Angular
-              components, SQL queries, and the occasional ‘why is this working
-              on my machine?’ moment.
-            </p>
-            <p>
-              I like clean code, fast applications, simple interfaces, and
-              solving problems without making the solution more complicated than
-              the problem itself.
-            </p>
+  imports: [IconComponent],
+  template: `
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-card__bar">
+            <span class="mono-label">GET /about</span>
+            <span class="status-pill"
+              ><app-icon name="check-circle" /> HTTP/1.1 200 OK</span
+            >
           </div>
-          <p class="about-belief">
-            <span>Full stack .NET Developer</span>
-          </p>
-        </div>
-        <aside class="about-terminal" aria-label="Wasim's developer terminal">
-          <div class="terminal-chrome">
-            <span aria-hidden="true"><i></i><i></i><i></i></span
-            ><span>wasim / developer</span><span aria-hidden="true"></span>
-          </div>
-          <div class="terminal-session">
-            <span class="session-label">A LITTLE ABOUT ME</span>
-            <dl>
-              <dt><span aria-hidden="true">❯</span> whoami</dt>
-              <dd>Wasim Khan</dd>
-              <dt><span aria-hidden="true">❯</span> role</dt>
-              <dd>Full Stack .NET Developer</dd>
-              <dt><span aria-hidden="true">❯</span> favorite_area</dt>
-              <dd>Backend Development</dd>
-              <dt><span aria-hidden="true">❯</span> currently_learning</dt>
-              <dd>Always something new...</dd>
-              <dt><span aria-hidden="true">❯</span> status</dt>
-              <dd class="terminal-status">
-                Building something...
-                <span aria-hidden="true">█</span>
-              </dd>
-            </dl>
-          </div>
-          <div class="terminal-footer">
-            <span><i aria-hidden="true"></i> curiosity.exe is running</span>
-          </div>
-        </aside>
-      </div>
-      <div class="about-toolkit">
-        <h3>MY EVERYDAY TECH STACK</h3>
-        <ul class="about-tech" aria-label="Main technologies">
-          @for (technology of technologies; track technology) {
-            <li>{{ technology }}</li>
-          }
-        </ul>
-      </div>
-      <div class="personality-grid">
-        @for (card of personality; track card.label) {
-          <article class="personality-card">
-            <span class="personality-icon" aria-hidden="true">{{
-              card.icon
-            }}</span>
-            <div>
-              <h3>{{ card.label }}</h3>
-              <p>{{ card.text }}</p>
+
+          <div class="about-card__body">
+            <div class="about-card__greeting">
+              <h2 id="about-title">Hello, Internet! I'm Wasim.</h2>
+              <span class="outline-pill">200 OK · Developer found</span>
             </div>
-          </article>
-        }
+            <p class="about-card__headline">
+              <span>404:</span> Boring Developer Not Found.
+            </p>
+
+            <div class="roles">
+              <span class="mono-label">Roles:</span>
+              <span class="role"
+                ><app-icon name="code-slash" /> Full-time developer</span
+              >
+              <span class="role"
+                ><app-icon name="puzzle" /> Part-time problem solver</span
+              >
+              <span class="role"
+                ><app-icon name="chat-dots" /> Full-time bug negotiator</span
+              >
+            </div>
+
+            <p class="exp-line">
+              <span class="mono-label">Experience:</span>
+              <strong>{{ exp.long }}</strong>
+              <span class="exp-line__since">since {{ exp.sinceFull }}</span>
+            </p>
+
+            <p class="about-card__lead">
+              A developer who spends most of his time making things work,
+              figuring out why they stopped working, and pretending the fix was
+              intentional.
+            </p>
+            <p class="about-card__text">
+              You'll usually find me juggling <code>.NET APIs</code>
+              <code>Angular components</code> <code>SQL queries</code> and a
+              dozen browser tabs that were supposed to be closed yesterday.
+            </p>
+
+            <ul class="still">
+              <li><app-icon name="book" /> Still learning.</li>
+              <li><app-icon name="hammer" /> Still building.</li>
+              <li><app-icon name="bug" /> Still debugging.</li>
+            </ul>
+            <p class="about-card__close">
+              <app-icon name="rocket-takeoff" /> And definitely not done yet.
+            </p>
+          </div>
+
+          <div class="about-card__foot">
+            <span>Response: Thanks for visiting my API (About Page)!</span>
+            <span class="ok"
+              ><app-icon name="check2" /> Response completed successfully.
+              Thanks for calling my API!</span
+            >
+          </div>
+        </div>
       </div>
-    </div>
-  </section>`,
+    </section>
+  `,
 })
 export class AboutComponent {
-  readonly technologies = [
-    "C#",
-    ".NET Core",
-    "ASP.NET Core",
-    "Angular",
-    "Web API",
-    "EF Core",
-    "SQL Server",
-    "Git",
-    "Azure",
-    "Docker",
-  ];
-  readonly personality = [
-    {
-      icon: "🧑‍💻",
-      label: "Currently",
-      text: "Building enterprise Applications",
-    },
-    { icon: "🚀", label: "After Hours", text: "Side projects & experiments" },
-    { icon: "☕", label: "Powered By", text: "Coffee + debugging" },
-  ];
+  exp = experienceSince(portfolio.careerStart);
 }

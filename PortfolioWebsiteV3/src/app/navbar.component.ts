@@ -8,7 +8,7 @@ import { portfolio } from "./portfolio.config";
     <nav class="container nav" aria-label="Main navigation">
       <a href="#home" class="brand" (click)="close()"
         ><span class="braces">{{ "{{" }}</span> Wasim Khan
-        <span class="braces">{{ '}}' }}</span></a
+        <span class="braces">{{ "}}" }}</span></a
       >
       <button
         class="menu-toggle"
