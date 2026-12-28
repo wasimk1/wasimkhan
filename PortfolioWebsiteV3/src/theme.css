@@ -198,3 +198,28 @@ app-footer { display: block; }
 .exp-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin: 0 0 1.5rem; padding: 0.75rem 1rem; border-left: 3px solid var(--clay); background: var(--paper-2); border-radius: 2px; }
 .exp-line strong { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
 .exp-line__since { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); }
+
+/* About: compact two-column card, greeting vs name */
+.about-card { box-shadow: 5px 5px 0 var(--paper-2); }
+.about-card__bar { padding: 0.55rem 1.25rem; }
+.about-card__body { display: grid; gap: 1.5rem 2.5rem; padding: clamp(1.1rem, 3vw, 1.75rem); }
+@media (min-width: 900px) {
+  .about-card__body { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .about-card__col--right { border-left: 1px solid var(--line); padding-left: 2.5rem; }
+}
+.about-card__greeting h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); }
+.about-card__greeting .greet { color: var(--clay); font-style: italic; }
+.about-card__greeting .name { font-weight: 600; }
+.about-card__headline { font-size: clamp(1.8rem, 4.6vw, 2.7rem); margin: 0.5rem 0 1rem; }
+.roles { gap: 0.4rem 0.5rem; margin-bottom: 1rem; }
+.role { font-size: 0.88rem; padding: 0.3rem 0.65rem; }
+.exp-line { margin: 0; padding: 0.55rem 0.85rem; }
+.exp-line strong { font-size: 1.25rem; }
+.about-card__lead { font-size: 1.1rem; margin: 0 0 0.6rem; }
+.about-card__text { font-size: 0.95rem; line-height: 1.75; margin: 0 0 1rem; }
+.still { gap: 0.4rem; margin: 0 0 0.75rem; }
+.still li { flex: 1 1 7rem; padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+.about-card__close { font-size: 1.1rem; }
+.about-card__foot { padding: 0.55rem 1.25rem; }
+.about-card__greeting .greet { margin-right: 0.3em; }
+.still li { flex: 1 1 auto; white-space: nowrap; }
